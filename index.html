@@ -161,6 +161,26 @@ footer{display:flex;justify-content:space-between;gap:14px;border-top:1px solid 
 footer span{letter-spacing:0}
 @media(max-width:800px){.landing{grid-template-columns:1fr;gap:25px;padding-top:20px;min-height:0}.landing-visual{height:320px;grid-row:1}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.question-layout{grid-template-columns:1fr}.question-photo{height:250px}.badgegrid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{margin-top:28px}.hero-copy{padding-bottom:20px}}
 @media(max-width:600px){.shell{width:92vw;padding-bottom:22px}.topline{height:70px;padding:0 4vw;gap:10px}.identity{flex:1;gap:8px}.brand-mark{width:38px;height:38px}.brand-name{font-size:12px;letter-spacing:1px;white-space:nowrap}.edition{font-size:7px;letter-spacing:.8px;white-space:nowrap}.top-badge{margin-left:auto;padding:7px 8px;font-size:8px;white-space:nowrap}.topscore{display:none}.landing{padding:20px 0 36px}.landing-visual{height:300px;padding:7px}.landing-visual:before{inset:14px}.landing h1{font-size:clamp(35px,10vw,50px)}.landing p{line-height:1.7}.stats{gap:25px;margin:28px 0}.stat b{font-size:22px}.landing .primary{width:100%}.panel{margin:14px 0;padding:20px 0}.levels{grid-template-columns:1fr 1fr;gap:10px}.level{grid-template-columns:30px minmax(0,1fr);gap:10px;min-height:145px;padding:15px 10px}.level-number{font-size:23px}.level img{grid-column:1;grid-row:2;width:38px;height:50px}.level-info{grid-column:2;grid-row:1/3}.level strong{font-size:12px}.level small{font-size:9px}.level-status{font-size:8px}.badgegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.question-photo{height:230px}footer{display:block;padding:18px 4vw;line-height:2}}
+@media(max-width:600px){
+ .topline{height:118px;padding:0 5vw;align-items:center}
+ .identity{gap:10px}
+ .brand-mark{width:42px;height:42px}
+ .brand-name{font-size:13px;letter-spacing:1.4px}
+ .edition{font-size:8px;line-height:1.6;letter-spacing:.8px}
+ .top-badge{padding:8px 7px;font-size:8px}
+ .landing{gap:24px;padding:20px 0 36px}
+ .landing-visual{height:min(57vw,300px);padding:8px}
+ .landing-visual:before{inset:16px}
+ .landing-visual img{object-position:center center;filter:saturate(.78) contrast(1.04)}
+ .landing-visual figcaption{right:17px;bottom:17px;left:17px;padding:10px 6px;font-size:9px;letter-spacing:1.5px}
+ .landing h1{margin:18px 0 12px;font-size:clamp(38px,11.5vw,52px);line-height:.98;letter-spacing:-1px}
+ .landing h1 em{color:#a57dca}
+ .landing p{margin:12px 0 22px;font-size:16px;line-height:1.7}
+ .landing .eyebrow{font-size:9px;letter-spacing:3px}
+ .stats{gap:22px;margin:24px 0 0}
+ .stat b{font-size:21px}
+ .stat small{font-size:8px}
+}
 </style></head>
 <body><main class="shell">
 <div class="topline"><div class="identity"><span class="brand-mark"><img src="logo-mirador-cofrade.png" alt="El Mirador Cofrade"></span><div><span class="brand-name">El Mirador Cofrade</span><span class="edition">Edición Las Palmas de Gran Canaria</span></div></div><span class="top-badge">II Edición</span><span class="topscore" id="topscore">0 puntos · 0 insignias</span></div>
@@ -170,7 +190,7 @@ footer span{letter-spacing:0}
 <p>Un recorrido cofrade por Vegueta, Triana, sus hermandades, imágenes y tradiciones.</p>
 <button class="primary" id="start">Comenzar el recorrido <span>→</span></button>
 <div class="stats"><div class="stat"><b>60</b><small>Preguntas</small></div><div class="stat"><b>6</b><small>Niveles</small></div><div class="stat"><b>6</b><small>Insignias</small></div></div></div>
-<figure class="landing-visual"><img src="catedral-santa-ana.svg" alt="Ilustración de la Catedral de Santa Ana en Las Palmas de Gran Canaria"><figcaption>Catedral de Santa Ana · Las Palmas de Gran Canaria</figcaption></figure>
+<figure class="landing-visual"><img src="portada-catedral-santa-ana.jpg" alt="Catedral de Santa Ana en Las Palmas de Gran Canaria"><figcaption>Santo Encuentro · Plaza de Santa Ana</figcaption></figure>
 </section>
 <section id="home" class="panel hidden"><div class="section-head"><div class="eyebrow">Tu camino cofrade</div><h2>Elige tu capítulo</h2><p class="lead">Supera cada nivel con al menos 6 aciertos de 10 para conseguir su insignia.</p></div><div class="levels" id="levels"></div><div class="actions"><button class="secondary" id="reset">Reiniciar progreso</button></div><h2 style="margin-top:36px">Tu colección cofrade</h2><p class="lead" id="collection">0 de 6 insignias conseguidas</p><div class="badgegrid" id="badges"></div></section>
 <section id="quiz" class="panel hidden"><div class="qtop"><button class="secondary" id="quit">← Salir</button><span id="levelname">Nivel 1</span><span id="qcount">Pregunta 1/10</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="question-layout"><div class="question-photo"><img id="questionImage" alt=""><span id="photoCaption"></span></div><div class="question-content"><div class="eyebrow" id="subtitle"></div><h2 class="question" id="question"></h2><div class="answers" id="answers"></div><div id="feedback" class="feedback hidden"></div><div class="nextrow"><button id="next" class="primary hidden">Siguiente →</button></div></div></div></section>
