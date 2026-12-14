@@ -140,7 +140,7 @@ body::before{z-index:-1;background:radial-gradient(ellipse at 75% 15%,#45255b55,
 .bar{background:linear-gradient(90deg,var(--purple),var(--gold))}
 .question-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
 .question-photo{height:430px;position:relative;padding:7px;border:1px solid var(--line)}
-.question-photo img{width:100%;height:100%;object-fit:cover}
+.question-photo img{width:100%;height:100%;object-fit:contain;background:#000}
 .question-photo span{position:absolute;bottom:15px;left:15px;background:#100b18dc;padding:9px 12px;color:var(--light);font:600 9px Montserrat,Arial,sans-serif;letter-spacing:1.5px}
 .question-content{padding:10px 0}
 .question-content h2,.question{margin:16px 0 25px;color:var(--cream);font:700 clamp(23px,3vw,30px)/1.35 Cinzel,Georgia,serif}
@@ -295,7 +295,7 @@ function showQuestion(){
  locked=false;const l=DATA.levels[currentLevel],q=l.questions[index];
  $('levelname').textContent=`Nivel ${currentLevel+1} · ${l.title}`;$('qcount').textContent=`Pregunta ${index+1}/10`;
  $('bar').style.width=`${index*10}%`;$('subtitle').textContent=l.subtitle;$('question').textContent=q[0];
- $('questionImage').src=l.badge;$('questionImage').alt=l.title;$('photoCaption').textContent=l.title.toUpperCase();
+ $('questionImage').src='logo-preguntas-mirador-cofrade.png';$('questionImage').alt='El Mirador Cofrade';$('photoCaption').textContent=l.title.toUpperCase();
  $('answers').innerHTML='';$('feedback').classList.add('hidden');$('next').classList.add('hidden');
  const options=[q[1],q[2],q[3],q[4]];
  options.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=`${String.fromCharCode(65+i)}. ${a}`;b.onclick=()=>choose(i,b);$('answers').appendChild(b);});
