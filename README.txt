@@ -17,6 +17,7 @@ Juego web autónomo con 60 preguntas, 6 niveles y 6 insignias. Se ejecuta localm
 6. Insignia Cofrade de Honor
 
 Las seis imágenes de insignias son las aportadas por el usuario.
+La cabecera incorpora el logotipo aportado por el usuario. La portada y las preguntas usan las ilustraciones e insignias incluidas en el paquete; no se requieren imágenes externas.
 
 ## Contenido y cautelas
 Las preguntas se han redactado a partir de programas y fuentes públicas citadas en `FUENTES.txt`. Algunas referencias históricas divulgativas presentan discrepancias entre documentos; en esos casos se ha evitado convertir la discrepancia en una afirmación tajante o se ha añadido una nota explicativa en la respuesta.
