@@ -18,24 +18,23 @@ button{font:inherit;cursor:pointer}
 .edition{display:block;color:var(--gold);font-size:11px;letter-spacing:.22em;line-height:1.6}
 .brand-name{display:block;color:var(--cream);font:26px/1.1 Georgia,'Times New Roman',serif;letter-spacing:0;text-transform:none}
 .topscore{flex:none;color:var(--gold-bright);text-align:right;font:600 15px/1.5 system-ui;letter-spacing:0;text-transform:none}
-.landing{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:min(820px,calc(100svh - 170px));margin:28px 0 0;padding:clamp(28px,6vw,76px) clamp(18px,6vw,72px);text-align:center;border:1px solid #b69a48;border-radius:18px;background:linear-gradient(180deg,#110d18d9,#100b15e6),url("catedral-santa-ana.svg") center 45%/cover;box-shadow:0 16px 50px #0008}
+.landing{display:flex;flex-direction:column;align-items:stretch;width:min(860px,100%);margin:0 auto;padding:clamp(18px,4vw,36px) clamp(18px,4vw,40px) 48px;text-align:left}
 .eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font:700 12px/1.6 system-ui}
 .landing .eyebrow{font-size:clamp(11px,1.4vw,14px)}
-.rule{display:flex;align-items:center;gap:18px;width:min(420px,75%);margin:30px auto 44px;color:var(--gold);font-size:22px}
-.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
-.rule::after{transform:scaleX(-1)}
-.landing-label{font:500 clamp(13px,2vw,19px)/1.5 system-ui;letter-spacing:.09em;color:var(--cream)}
-.landing h1{margin:30px 0;color:var(--cream);font:clamp(56px,11vw,112px)/.93 Georgia,'Times New Roman',serif;letter-spacing:-.045em;text-shadow:0 3px 26px #0009}
-.landing h1 span{display:block;color:var(--gold-bright);font-style:italic}
-.landing p{max-width:780px;margin:14px auto 24px;color:#e5dbe5;font:clamp(18px,2.4vw,30px)/1.65 Georgia,'Times New Roman',serif}
-.stats{display:flex;justify-content:center;gap:10px 24px;flex-wrap:wrap;margin:18px 0 34px;color:var(--gold-bright);font:500 clamp(15px,2vw,22px)/1.4 system-ui}
+.landing-visual{position:relative;aspect-ratio:1.16/1;margin:0 0 clamp(34px,6vw,58px);padding:10px;border:1px solid #b69a48;border-radius:3px;background:#100b15;box-shadow:0 14px 36px #0008}
+.landing-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;border:1px solid #b69a4870}
+.landing-visual figcaption{position:absolute;right:20px;bottom:20px;left:20px;padding:12px;background:rgba(16,11,21,.85);color:#c9a9dc;text-align:center;font-family:system-ui,sans-serif;font-size:clamp(9px,1.5vw,15px);font-weight:600;letter-spacing:.12em;white-space:nowrap}
+.landing h1{margin:22px 0;color:var(--cream);font:clamp(34px,9vw,82px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 3px 26px #0009}
+.landing h1 span{display:block;color:#c49bdc;font-style:normal}
+.landing p{max-width:780px;margin:16px 0 24px;color:#e5dbe5;font:clamp(18px,2.4vw,25px)/1.65 Georgia,'Times New Roman',serif}
+.stats{display:flex;justify-content:flex-start;gap:10px 24px;flex-wrap:wrap;margin:18px 0 30px;color:var(--gold-bright);font:500 clamp(15px,2vw,20px)/1.4 system-ui}
 .stat+.stat::before{content:"·";margin-right:24px;color:var(--gold)}
 .primary,.secondary{border:0;border-radius:12px;padding:16px 32px;font:700 17px system-ui;letter-spacing:.04em}
 .primary{background:linear-gradient(120deg,#f6df92,#bf9b36);color:#1b1421;box-shadow:inset 0 1px #fff9d8,0 5px 16px #0005}
 .primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .secondary{background:#231b29;color:var(--gold-bright);border:1px solid #b69a48}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.caption{margin-top:clamp(30px,5vh,54px);color:var(--muted);font:500 11px/1.6 system-ui;letter-spacing:.2em;text-transform:uppercase}
+.caption{margin-top:clamp(24px,4vh,40px);color:var(--muted);font:500 11px/1.6 system-ui;letter-spacing:.2em;text-transform:uppercase}
 .panel{background:#15101beF;color:var(--cream);border:1px solid #b69a48;border-radius:18px;box-shadow:0 16px 45px #0009;padding:clamp(18px,4vw,34px);margin:24px 0}
 .panel h2{margin:0 0 8px;font-size:clamp(25px,4vw,36px);color:var(--gold-bright)}
 .lead{font:15px/1.55 system-ui;color:var(--muted)}
@@ -67,13 +66,16 @@ button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
 @media(max-width:600px){
  .shell{width:100%;padding-bottom:22px}
  .topline{padding:12px 4vw;gap:10px}
+ .identity{flex:1;gap:8px}
+ .identity>div{min-width:0}
  .brand-mark{width:48px;height:48px;font-size:25px}
- .edition{font-size:9px;letter-spacing:.14em}
- .brand-name{font-size:19px}
+ .edition{font-size:9px;letter-spacing:.12em}
+ .brand-name{font-size:17px;white-space:nowrap}
  .topscore{font-size:11px}
- .landing{min-height:calc(100svh - 126px);margin:12px 3vw 0;padding:30px 6vw;border-radius:15px}
- .rule{margin:24px auto 30px}
- .landing h1{margin:24px 0}
+ .landing{width:100%;margin:0;padding:18px 8vw 36px}
+ .landing-visual{margin-bottom:34px;padding:7px}
+ .landing-visual figcaption{right:14px;bottom:14px;left:14px;padding:10px}
+ .landing h1{margin:18px 0}
  .landing p{line-height:1.5}
  .stats{gap:6px 12px;margin:14px 0 24px}
  .stat+.stat::before{margin-right:12px}
@@ -86,12 +88,12 @@ button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body><main class="shell">
-<div class="topline"><div class="identity"><span class="brand-mark" aria-hidden="true">✦</span><div><span class="edition">El Mirador Cofrade · Versión Las Palmas</span><span class="brand-name">El Mirador Cofrade</span></div></div><span class="topscore" id="topscore">0 puntos · 0 insignias</span></div>
+<div class="topline"><div class="identity"><span class="brand-mark" aria-hidden="true">✦</span><div><span class="edition">Edición Las Palmas de Gran Canaria</span><span class="brand-name">El Mirador Cofrade</span></div></div><span class="topscore" id="topscore">0 puntos · 0 insignias</span></div>
 <section id="landing" class="landing">
-<div class="eyebrow">Semana Santa · Vegueta y Triana</div><div class="rule" aria-hidden="true">✦</div>
-<div class="landing-label">EL MIRADOR COFRADE · VERSIÓN LAS PALMAS</div>
-<h1>El Mirador<span>Cofrade</span></h1>
-<p>Un recorrido por la historia, las imágenes, las hermandades y las procesiones de nuestra Semana Santa.</p>
+<figure class="landing-visual"><img src="catedral-santa-ana.svg" alt="Ilustración nocturna de una catedral histórica de Las Palmas de Gran Canaria"><figcaption>Santo Encuentro · Plaza de Santa Ana</figcaption></figure>
+<div class="eyebrow">Conocimiento · Fe · Tradición</div>
+<h1>La Semana Santa<span>de Las Palmas</span></h1>
+<p>Un recorrido cofrade por Vegueta, Triana, sus hermandades, imágenes y tradiciones.</p>
 <div class="stats"><span class="stat">60 preguntas</span><span class="stat">6 niveles</span><span class="stat">6 insignias</span></div>
 <button class="primary" id="start">Comenzar&nbsp;&nbsp; →</button>
 <div class="caption">Una mirada a la Semana Santa palmense</div>
