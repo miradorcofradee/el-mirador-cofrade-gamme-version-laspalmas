@@ -261,7 +261,7 @@ footer.credits p:nth-child(2){font-size:11px}
 <button class="primary" id="start">Comenzar <span>→</span></button><div class="caption">Una mirada a la Semana Santa palmense</div></div>
 </section>
 <section id="home" class="panel hidden"><div class="section-head"><div class="eyebrow">Tu camino cofrade</div><h2>Elige tu capítulo</h2><p class="lead">Supera cada nivel con al menos 6 aciertos de 10 para conseguir su insignia.</p></div><div class="levels" id="levels"></div><div class="actions"><button class="secondary" id="reset">Reiniciar progreso</button></div><h2 style="margin-top:36px">Tu colección cofrade</h2><p class="lead" id="collection">0 de 6 insignias conseguidas</p><div class="badgegrid" id="badges"></div></section>
-<section id="quiz" class="panel hidden"><div class="qtop"><button class="secondary" id="quit">← Salir</button><span id="levelname">Nivel 1</span><span id="qcount">Pregunta 1/10</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="question-layout"><div class="question-photo"><img id="questionImage" alt=""><span id="photoCaption"></span></div><div class="question-content"><div class="eyebrow" id="subtitle"></div><h2 class="question" id="question"></h2><div class="answers" id="answers"></div><div id="feedback" class="feedback hidden"></div><div class="nextrow"><button id="next" class="primary hidden">Siguiente →</button></div></div></div></section>
+<section id="quiz" class="panel hidden"><div class="qtop"><button class="secondary" id="quit">← Salir</button><span id="levelname">Nivel 1</span><span id="qcount">Pregunta 1/10</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="question-layout" id="questionLayout"><div class="question-photo" id="questionPhoto"><img id="questionImage" alt=""><span id="photoCaption"></span></div><div class="question-content"><div class="eyebrow" id="subtitle"></div><h2 class="question" id="question"></h2><div class="answers" id="answers"></div><div id="feedback" class="feedback hidden"></div><div class="nextrow"><button id="next" class="primary hidden">Siguiente →</button></div></div></div></section>
 <section id="result" class="panel result hidden"><div class="eyebrow">Capítulo completado</div><h2 id="resulttitle"></h2><div class="score" id="resultscore"></div><p class="lead" id="resulttext"></p><div id="earned"></div><div class="actions" style="justify-content:center"><button class="primary" id="continue">Volver a los niveles →</button></div></section>
 <footer class="credits">
 <p>Juego cofrade dedicado a la Semana Santa Las Palmas de Gran Canaria</p>
@@ -279,8 +279,7 @@ DATA.levels[0].questions[2]=[
  "Cofradía que acompañaba al Señor de la Columna",
  "Cofradía que acompañaba a los soldados heridos que volvían de la guerra",
  1,
- "Las cofradías de sangre eran asociaciones penitenciales cuyos miembros se flagelaban durante las procesiones.",
- "FB_IMG_1797294257414.jpg"
+ "Las cofradías de sangre eran asociaciones penitenciales cuyos miembros se flagelaban durante las procesiones."
 ];
 DATA.levels[0].questions[4]=[
  "¿En qué año se creó la Junta de Semana Santa de Las Palmas de Gran Canaria?",
@@ -289,8 +288,17 @@ DATA.levels[0].questions[4]=[
  "2001",
  "1928",
  3,
- "La Junta de Semana Santa de Las Palmas de Gran Canaria se creó en 1928.",
- "FB_IMG_1797295277726.jpg"
+ "La Junta de Semana Santa de Las Palmas de Gran Canaria se creó en 1928."
+];
+DATA.levels[0].questions[6]=[
+ "¿Qué significa el patronazgo de una imagen en la Semana Santa de Las Palmas?",
+ "Elegir los recorridos procesionales",
+ "Ser el dueño de la imagen, tener el poder sobre ella y decidir todo sin consultar a la Iglesia",
+ "Entidades o familias encargadas de cuidar y conservar una imagen",
+ "Financiar las iglesias de la ciudad",
+ 2,
+ "El patronazgo corresponde a entidades o familias encargadas de cuidar y conservar una imagen.",
+ "P1000110.webp"
 ];
 const $=id=>document.getElementById(id);
 let currentLevel=0,index=0,score=0,locked=false,answers=[];
@@ -315,7 +323,10 @@ function showQuestion(){
  locked=false;const l=DATA.levels[currentLevel],q=l.questions[index];
  $('levelname').textContent=`Nivel ${currentLevel+1} · ${l.title}`;$('qcount').textContent=`Pregunta ${index+1}/10`;
  $('bar').style.width=`${index*10}%`;$('subtitle').textContent=l.subtitle;$('question').textContent=q[0];
- $('questionImage').src=q[7]||'logo-preguntas-mirador-cofrade.png';$('questionImage').alt=q[7]?'Imagen de la pregunta':'El Mirador Cofrade';$('photoCaption').textContent=l.title.toUpperCase();
+ const hasPhoto=Boolean(q[7]);
+ $('questionPhoto').style.display=hasPhoto?'':'none';
+ $('questionLayout').style.gridTemplateColumns=hasPhoto?'':'1fr';
+ if(hasPhoto){$('questionImage').src=q[7];$('questionImage').alt='Imagen de la pregunta';$('photoCaption').textContent=l.title.toUpperCase();}
  $('answers').innerHTML='';$('feedback').classList.add('hidden');$('next').classList.add('hidden');
  const options=[q[1],q[2],q[3],q[4]];
  options.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=`${String.fromCharCode(65+i)}. ${a}`;b.onclick=()=>choose(i,b);$('answers').appendChild(b);});
