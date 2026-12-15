@@ -279,7 +279,8 @@ DATA.levels[0].questions[2]=[
  "Cofradía que acompañaba al Señor de la Columna",
  "Cofradía que acompañaba a los soldados heridos que volvían de la guerra",
  1,
- "Las cofradías de sangre eran asociaciones penitenciales cuyos miembros se flagelaban durante las procesiones."
+ "Las cofradías de sangre eran asociaciones penitenciales cuyos miembros se flagelaban durante las procesiones.",
+ "FB_IMG_1797294257414.jpg"
 ];
 DATA.levels[0].questions[4]=[
  "¿En qué año se creó la Junta de Semana Santa de Las Palmas de Gran Canaria?",
@@ -288,7 +289,8 @@ DATA.levels[0].questions[4]=[
  "2001",
  "1928",
  3,
- "La Junta de Semana Santa de Las Palmas de Gran Canaria se creó en 1928."
+ "La Junta de Semana Santa de Las Palmas de Gran Canaria se creó en 1928.",
+ "FB_IMG_1797295277726.jpg"
 ];
 DATA.levels[0].questions[6]=[
  "¿Qué significa el patronazgo de una imagen en la Semana Santa de Las Palmas?",
@@ -323,10 +325,7 @@ function showQuestion(){
  locked=false;const l=DATA.levels[currentLevel],q=l.questions[index];
  $('levelname').textContent=`Nivel ${currentLevel+1} · ${l.title}`;$('qcount').textContent=`Pregunta ${index+1}/10`;
  $('bar').style.width=`${index*10}%`;$('subtitle').textContent=l.subtitle;$('question').textContent=q[0];
- const hasPhoto=Boolean(q[7]);
- $('questionPhoto').style.display=hasPhoto?'':'none';
- $('questionLayout').style.gridTemplateColumns=hasPhoto?'':'1fr';
- if(hasPhoto){$('questionImage').src=q[7];$('questionImage').alt='Imagen de la pregunta';$('photoCaption').textContent=l.title.toUpperCase();}
+ $('questionImage').src=q[7]||'logo-preguntas-mirador-cofrade.png';$('questionImage').alt=q[7]?'Imagen de la pregunta':'El Mirador Cofrade';$('photoCaption').textContent=l.title.toUpperCase();
  $('answers').innerHTML='';$('feedback').classList.add('hidden');$('next').classList.add('hidden');
  const options=[q[1],q[2],q[3],q[4]];
  options.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=`${String.fromCharCode(65+i)}. ${a}`;b.onclick=()=>choose(i,b);$('answers').appendChild(b);});
