@@ -342,6 +342,7 @@ function renderHome(){
  });
 }
 function begin(n){currentLevel=n;index=0;score=0;answers=[];$('landing').classList.add('hidden');$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');showQuestion();}
+function getAnswerOptions(q){const options=[q[1],q[2],q[3],q[4]];options.splice(q[5]===3?2:3,1);return options;}
 function showQuestion(){
  locked=false;const l=DATA.levels[currentLevel],q=l.questions[index];
  $('levelname').textContent=`Nivel ${currentLevel+1} · ${l.title}`;$('qcount').textContent=`Pregunta ${index+1}/10`;
@@ -360,11 +361,11 @@ function showQuestion(){
  }
  $('photoCaption').textContent=l.title.toUpperCase();
  $('answers').innerHTML='';$('feedback').classList.add('hidden');$('next').classList.add('hidden');
- const options=[q[1],q[2],q[3],q[4]];
+ const options=getAnswerOptions(q);
  options.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=`${String.fromCharCode(65+i)}. ${a}`;b.onclick=()=>choose(i,b);$('answers').appendChild(b);});
 }
 function choose(choice,button){
- if(locked)return;locked=true;const q=DATA.levels[currentLevel].questions[index],correct=q[5];const all=[...$('answers').children];
+ if(locked)return;locked=true;const q=DATA.levels[currentLevel].questions[index],correct=Math.min(q[5],2);const all=[...$('answers').children];
  all.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');});
  if(choice===correct){score++;button.classList.add('correct');}else button.classList.add('wrong');
  $('feedback').textContent=(choice===correct?'¡Correcto! ':'No es esa. ')+q[6];$('feedback').classList.remove('hidden');
