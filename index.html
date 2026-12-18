@@ -324,6 +324,8 @@ DATA.levels[0].questions[6]=[
  "El patronazgo corresponde a entidades o familias encargadas de cuidar y conservar una imagen.",
  "P1000110.jpg"
 ];
+[DATA.levels[0].questions[4],DATA.levels[0].questions[9]]=[DATA.levels[0].questions[9],DATA.levels[0].questions[4]];
+DATA.levels[0].questions[9][7]="InShot_20261218_005105708.mp4";
 const $=id=>document.getElementById(id);
 let currentLevel=0,index=0,score=0,locked=false,answers=[];
 let progress=JSON.parse(localStorage.getItem('miradorLP_progress')||'{"passed":[],"points":0}');
@@ -356,6 +358,7 @@ function showQuestion(){
   const video=document.createElement('video');
   video.src=media;video.controls=true;video.autoplay=true;video.muted=true;video.playsInline=true;video.preload='metadata';
   $('questionPhoto').insertBefore(video,$('photoCaption'));
+  video.play().catch(error=>console.warn('No se pudo iniciar automáticamente el vídeo de la pregunta.',error));
  }else{
   $('questionImage').style.display='';
   $('questionImage').src=media||'logo-preguntas-mirador-cofrade.png';$('questionImage').alt=media?'Imagen de la pregunta':'El Mirador Cofrade';
