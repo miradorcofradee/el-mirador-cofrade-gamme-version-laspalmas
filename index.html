@@ -366,6 +366,16 @@ DATA.levels[2].questions[0]=[
  "",
  "cristo-predicador.jpg"
 ];
+DATA.levels[3].questions[7]=[
+ "¿Cuál de estas imágenes cristíferas es el Señor del Buen Fin?",
+ "El 1",
+ "El 2",
+ "Ninguno de los anteriores",
+ "",
+ 0,
+ "",
+ "senor-buen-fin-opciones.jpg"
+];
 const $=id=>document.getElementById(id);
 let currentLevel=0,index=0,score=0,wrongAnswers=0,locked=false,answers=[];
 let progress=JSON.parse(localStorage.getItem('miradorLP_progress')||'{"passed":[],"points":0}');
