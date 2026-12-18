@@ -376,6 +376,16 @@ DATA.levels[3].questions[7]=[
  "",
  "senor-buen-fin-opciones.jpg"
 ];
+DATA.levels[3].questions[9]=[
+ "¿Por qué al Cristo atado a la columna se le conoce como Cristo del Granizo?",
+ "Está hecho con barro de granizo",
+ "Le cayó granizo en una procesión",
+ "El escultor lo realizó en una noche de granizada, y se dice que fue ayudado por un desconocido que llegó al taller.",
+ "",
+ 1,
+ "Le cayó granizo en una procesión.",
+ "cristo-del-granizo.jpg"
+];
 const $=id=>document.getElementById(id);
 let currentLevel=0,index=0,score=0,wrongAnswers=0,locked=false,answers=[];
 let progress=JSON.parse(localStorage.getItem('miradorLP_progress')||'{"passed":[],"points":0}');
