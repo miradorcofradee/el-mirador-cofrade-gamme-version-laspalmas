@@ -262,7 +262,7 @@ footer.credits p:nth-child(2){font-size:11px}
 <div class="stats"><div class="stat"><b>60</b><small>preguntas</small></div><div class="stat"><b>6</b><small>niveles</small></div><div class="stat"><b>6</b><small>insignias</small></div></div>
 <button class="primary" id="start">Comenzar <span>→</span></button><div class="caption">Una mirada a la Semana Santa palmense</div></div>
 </section>
-<section id="home" class="panel hidden"><div class="section-head"><div class="eyebrow">Tu camino cofrade</div><h2>Elige tu capítulo</h2><p class="lead">Supera cada nivel con al menos 6 aciertos de 10 para conseguir su insignia.</p></div><div class="levels" id="levels"></div><div class="actions"><button class="secondary" id="reset">Reiniciar progreso</button></div><h2 style="margin-top:36px">Tu colección cofrade</h2><p class="lead" id="collection">0 de 6 insignias conseguidas</p><div class="badgegrid" id="badges"></div></section>
+<section id="home" class="panel hidden"><div class="section-head"><div class="eyebrow">Tu camino cofrade</div><h2>Elige tu capítulo</h2><p class="lead">Supera cada nivel con al menos 8 aciertos de 10 para conseguir su insignia. Solo puedes cometer 2 fallos por nivel.</p></div><div class="levels" id="levels"></div><div class="actions"><button class="secondary" id="reset">Reiniciar progreso</button></div><h2 style="margin-top:36px">Tu colección cofrade</h2><p class="lead" id="collection">0 de 6 insignias conseguidas</p><div class="badgegrid" id="badges"></div></section>
 <section id="quiz" class="panel hidden"><div class="qtop"><button class="secondary" id="quit">← Salir</button><span id="levelname">Nivel 1</span><span id="qcount">Pregunta 1/10</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="question-layout" id="questionLayout"><div class="question-photo" id="questionPhoto"><img id="questionImage" alt=""><span id="photoCaption"></span></div><div class="question-content"><div class="eyebrow" id="subtitle"></div><h2 class="question" id="question"></h2><div class="answers" id="answers"></div><div id="feedback" class="feedback hidden"></div><div class="nextrow"><button id="next" class="primary hidden">Siguiente →</button></div></div></div></section>
 <section id="result" class="panel result hidden"><div class="eyebrow">Capítulo completado</div><h2 id="resulttitle"></h2><div class="score" id="resultscore"></div><p class="lead" id="resulttext"></p><div id="earned"></div><div class="actions" style="justify-content:center"><button class="primary" id="continue">Volver a los niveles →</button></div></section>
 <footer class="credits">
@@ -357,7 +357,7 @@ DATA.levels[1].questions[8]=[
 [DATA.levels[1].questions[4],DATA.levels[1].questions[9]]=[DATA.levels[1].questions[9],DATA.levels[1].questions[4]];
 DATA.levels[1].questions[9][7]="InShot_20261218_005105708-1.mp4";
 const $=id=>document.getElementById(id);
-let currentLevel=0,index=0,score=0,locked=false,answers=[];
+let currentLevel=0,index=0,score=0,wrongAnswers=0,locked=false,answers=[];
 let progress=JSON.parse(localStorage.getItem('miradorLP_progress')||'{"passed":[],"points":0}');
 function save(){localStorage.setItem('miradorLP_progress',JSON.stringify(progress));renderHome();}
 function renderHome(){
@@ -374,7 +374,7 @@ function renderHome(){
   badge.innerHTML=`<img src="${l.badge}" alt="${l.title}"><span>${l.title}</span><br>${done?'Conseguida':'Por conseguir'}`;$('badges').appendChild(badge);
  });
 }
-function begin(n){currentLevel=n;index=0;score=0;answers=[];$('landing').classList.add('hidden');$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');showQuestion();}
+function begin(n){currentLevel=n;index=0;score=0;wrongAnswers=0;answers=[];$('landing').classList.add('hidden');$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');showQuestion();}
 function getAnswerOptions(q){const options=[q[1],q[2],q[3],q[4]];options.splice(q[5]===3?2:3,1);return options;}
 function showQuestion(){
  locked=false;const l=DATA.levels[currentLevel],q=l.questions[index];
@@ -400,16 +400,16 @@ function showQuestion(){
 function choose(choice,button){
  if(locked)return;locked=true;const q=DATA.levels[currentLevel].questions[index],correct=Math.min(q[5],2);const all=[...$('answers').children];
  all.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');});
- if(choice===correct){score++;button.classList.add('correct');}else button.classList.add('wrong');
- $('feedback').textContent=(choice===correct?'¡Correcto! ':'No es esa. ')+q[6];$('feedback').classList.remove('hidden');
- $('next').textContent=index===9?'Ver resultado →':'Siguiente →';$('next').classList.remove('hidden');
+ if(choice===correct){score++;button.classList.add('correct');}else{wrongAnswers++;button.classList.add('wrong');}
+ $('feedback').textContent=wrongAnswers>=3?'Has cometido 3 fallos. Debes empezar de nuevo el nivel.':choice===correct?'¡Correcto!':'No es esa.';$('feedback').classList.remove('hidden');
+ $('next').textContent=wrongAnswers>=3?'Empezar nivel de nuevo ↻':index===9?'Ver resultado →':'Siguiente →';$('next').classList.remove('hidden');
 }
-$('next').onclick=()=>{if(index<9){index++;showQuestion();}else finish();};
+$('next').onclick=()=>{if(wrongAnswers>=3){begin(currentLevel);}else if(index<9){index++;showQuestion();}else finish();};
 function finish(){
  $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
- const l=DATA.levels[currentLevel],passed=score>=6,already=progress.passed.includes(currentLevel);
+ const l=DATA.levels[currentLevel],passed=score>=8,already=progress.passed.includes(currentLevel);
  $('resulttitle').textContent=l.title;$('resultscore').textContent=`${score}/10`;
- $('resulttext').textContent=passed?'Has superado el capítulo. La insignia queda incorporada a tu colección.':'Necesitas al menos 6 aciertos. Puedes intentarlo de nuevo cuando quieras.';
+ $('resulttext').textContent=passed?'Has superado el capítulo. La insignia queda incorporada a tu colección.':'Necesitas al menos 8 aciertos. Puedes intentarlo de nuevo cuando quieras.';
  if(passed){if(!already)progress.passed.push(currentLevel);progress.points+=score*10;progress.passed.sort((a,b)=>a-b);}
  $('earned').innerHTML=passed?`<img src="${l.badge}" alt="${l.title}">`:'';
  save();

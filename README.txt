@@ -5,7 +5,7 @@ Juego web autónomo con 60 preguntas, 6 niveles y 6 insignias. Se ejecuta localm
 ## Cómo jugar
 1. Descomprime el ZIP.
 2. Abre `index.html` con Chrome, Firefox, Edge o Safari.
-3. Completa cada nivel. Se consigue la insignia con al menos 6 aciertos de 10.
+3. Completa cada nivel con al menos 8 aciertos de 10. Si cometes 3 fallos, debes empezar de nuevo ese nivel.
 4. El progreso se guarda en el almacenamiento local del navegador.
 
 ## Orden de las insignias
