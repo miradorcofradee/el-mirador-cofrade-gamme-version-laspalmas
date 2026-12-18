@@ -356,6 +356,16 @@ DATA.levels[1].questions[8]=[
 ];
 [DATA.levels[1].questions[4],DATA.levels[1].questions[9]]=[DATA.levels[1].questions[9],DATA.levels[1].questions[4]];
 DATA.levels[1].questions[9][7]="InShot_20261218_005105708-1.mp4";
+DATA.levels[2].questions[0]=[
+ "¿Quién realizó el Cristo Predicador encargado por la Cofradía del Rosario de Vegueta?",
+ "Se atribuye a los Talleres de Pedro Roldán",
+ "Miguel Ángel Casaña",
+ "José Luján Pérez",
+ "",
+ 2,
+ "",
+ "cristo-predicador.jpg"
+];
 const $=id=>document.getElementById(id);
 let currentLevel=0,index=0,score=0,wrongAnswers=0,locked=false,answers=[];
 let progress=JSON.parse(localStorage.getItem('miradorLP_progress')||'{"passed":[],"points":0}');
